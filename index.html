@@ -274,14 +274,23 @@
       border-top: 3px solid var(--accent);
     }
 
+    .vm-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
     .vm-icon {
       width: 52px; height: 52px;
       border-radius: 10px;
       background: rgba(201,168,48,0.08);
       border: 1px solid rgba(201,168,48,0.25);
       display: flex; align-items: center; justify-content: center;
-      margin-bottom: 1.2rem;
+      flex-shrink: 0;
+      margin-top: 0.2rem;
     }
+
+    .vm-content { flex: 1; }
 
     .vm-card p {
       font-size: 1.05rem;
@@ -412,15 +421,22 @@
 
     .why-card:hover { border-color: var(--accent2); }
 
+    .why-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
     .why-card .icon {
       width: 48px; height: 48px;
       border-radius: 10px;
       background: rgba(201,168,48,0.1);
       border: 1px solid rgba(201,168,48,0.25);
       display: flex; align-items: center; justify-content: center;
-      margin-bottom: 1rem;
+      flex-shrink: 0;
     }
-    .why-card h3 { font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .why-card h3 { font-size: 0.95rem; margin-bottom: 0; }
     .why-card p  { font-size: 0.85rem; color: var(--muted); }
 
     /* ── VALUES ── */
@@ -519,12 +535,22 @@
 
     .spec-card { display: flex; flex-direction: column; gap: 0.75rem; }
 
+    .spec-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .spec-header h3 { margin-bottom: 0; }
+
     .spec-icon {
       width: 52px; height: 52px;
       border-radius: 10px;
       background: rgba(201,168,48,0.08);
       border: 1px solid rgba(201,168,48,0.25);
       display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
     }
 
     .spec-list {
@@ -657,16 +683,23 @@
       margin-bottom: 0.5rem;
     }
 
+    .engage-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
     .engage-icon {
       width: 48px; height: 48px;
       border-radius: 10px;
       background: rgba(201,168,48,0.08);
       border: 1px solid rgba(201,168,48,0.25);
       display: flex; align-items: center; justify-content: center;
-      margin-bottom: 1rem;
+      flex-shrink: 0;
     }
 
-    .engage-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .engage-card h3 { font-size: 1.1rem; margin-bottom: 0; }
     .engage-card p { font-size: 0.88rem; color: var(--muted); }
 
     /* ── CONTACT BADGES ── */
@@ -813,14 +846,22 @@
   <div id="vm-inner">
     <div class="vm-grid">
       <div class="vm-card">
-        <div class="vm-icon"><i class="ti ti-eye" aria-hidden="true" style="font-size:26px;color:#C8973A"></i></div>
-        <div class="tag">Vision</div>
-        <p>To be the most trusted partner and advisory in APAC — empowering organizations to operate fearlessly in a world of evolving threats.</p>
+        <div class="vm-body">
+          <div class="vm-icon"><i class="ti ti-eye" aria-hidden="true" style="font-size:26px;color:#C8973A"></i></div>
+          <div class="vm-content">
+            <div class="tag">Vision</div>
+            <p>To be the most trusted partner and advisory in APAC — empowering organizations to operate fearlessly in a world of evolving threats.</p>
+          </div>
+        </div>
       </div>
       <div class="vm-card">
-        <div class="vm-icon"><i class="ti ti-rocket" aria-hidden="true" style="font-size:26px;color:#C8973A"></i></div>
-        <div class="tag">Mission</div>
-        <p>To deliver innovative, business-driven technology and consulting that protects organizations end-to-end, built on the principles of Zero Trust — through vulnerability management, threat hunting, and incident response.</p>
+        <div class="vm-body">
+          <div class="vm-icon"><i class="ti ti-rocket" aria-hidden="true" style="font-size:26px;color:#C8973A"></i></div>
+          <div class="vm-content">
+            <div class="tag">Mission</div>
+            <p>To deliver innovative, business-driven technology and consulting that protects organizations end-to-end, built on the principles of Zero Trust — through vulnerability management, threat hunting, and incident response.</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -874,8 +915,10 @@
   <div class="gold-divider"></div>
   <div class="services-grid spec-grid">
     <div class="service-card spec-card">
-      <div class="spec-icon"><i class="ti ti-scan" aria-hidden="true" style="font-size:28px;color:#C8973A"></i></div>
-      <h3>Vulnerability Management</h3>
+      <div class="spec-header">
+        <div class="spec-icon"><i class="ti ti-scan" aria-hidden="true" style="font-size:28px;color:#C8973A"></i></div>
+        <h3>Vulnerability Management</h3>
+      </div>
       <p>Continuous scanning and assessment to identify, prioritize, and remediate vulnerabilities before attackers exploit them. We go beyond point-in-time scans — delivering an ongoing risk reduction programme aligned to CIS and NIST controls.</p>
       <ul class="spec-list">
         <li>Network &amp; application vulnerability scanning</li>
@@ -885,8 +928,10 @@
       </ul>
     </div>
     <div class="service-card spec-card">
-      <div class="spec-icon"><i class="ti ti-crosshair" aria-hidden="true" style="font-size:28px;color:#C8973A"></i></div>
-      <h3>Threat Hunting</h3>
+      <div class="spec-header">
+        <div class="spec-icon"><i class="ti ti-crosshair" aria-hidden="true" style="font-size:28px;color:#C8973A"></i></div>
+        <h3>Threat Hunting</h3>
+      </div>
       <p>Proactive, human-led threat hunting that goes beyond automated detection — seeking out adversaries who have already bypassed your defences. Our practitioners use behavioral analytics, threat intelligence, and Zero Trust telemetry to find what others miss.</p>
       <ul class="spec-list">
         <li>Hypothesis-driven hunting operations</li>
@@ -896,8 +941,10 @@
       </ul>
     </div>
     <div class="service-card spec-card">
-      <div class="spec-icon"><i class="ti ti-alert-triangle" aria-hidden="true" style="font-size:28px;color:#C8973A"></i></div>
-      <h3>Incident Response</h3>
+      <div class="spec-header">
+        <div class="spec-icon"><i class="ti ti-alert-triangle" aria-hidden="true" style="font-size:28px;color:#C8973A"></i></div>
+        <h3>Incident Response</h3>
+      </div>
       <p>When a breach occurs, speed and precision matter. Our incident response team delivers rapid containment, forensic investigation, and full recovery — minimizing business impact and hardening your environment against recurrence.</p>
       <ul class="spec-list">
         <li>24/7 incident triage &amp; containment</li>
@@ -962,23 +1009,31 @@
     <div class="gold-divider"></div>
     <div class="why-grid">
       <div class="why-card">
-        <div class="icon"><i class="ti ti-lock-check" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
-        <h3>Zero Trust–Only Focus</h3>
+        <div class="why-header">
+          <div class="icon"><i class="ti ti-lock-check" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
+          <h3>Zero Trust–Only Focus</h3>
+        </div>
         <p>We do one thing and do it deeply — no generalist IT services, no distraction.</p>
       </div>
       <div class="why-card">
-        <div class="icon"><i class="ti ti-arrows-exchange" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
-        <h3>Strategy to Execution</h3>
+        <div class="why-header">
+          <div class="icon"><i class="ti ti-arrows-exchange" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
+          <h3>Strategy to Execution</h3>
+        </div>
         <p>Both consulting and solutions under one roof means no hand-off gaps.</p>
       </div>
       <div class="why-card">
-        <div class="icon"><i class="ti ti-user-shield" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
-        <h3>Practitioner-Led</h3>
+        <div class="why-header">
+          <div class="icon"><i class="ti ti-user-shield" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
+          <h3>Practitioner-Led</h3>
+        </div>
         <p>Founded and staffed by security engineers who have built and run these systems.</p>
       </div>
       <div class="why-card">
-        <div class="icon"><i class="ti ti-building-bank" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
-        <h3>Standards-Aligned</h3>
+        <div class="why-header">
+          <div class="icon"><i class="ti ti-building-bank" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
+          <h3>Standards-Aligned</h3>
+        </div>
         <p>Every engagement is aligned to industry standards — NIST SP 800-207, OWASP, CIS Controls, ISO 27001, and SOC 2.</p>
       </div>
     </div>
@@ -1027,20 +1082,26 @@
     <div class="engage-grid">
       <div class="engage-card">
         <div class="engage-num">01</div>
-        <div class="engage-icon"><i class="ti ti-search" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
-        <h3>Assess</h3>
+        <div class="engage-header">
+          <div class="engage-icon"><i class="ti ti-search" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
+          <h3>Assess</h3>
+        </div>
         <p>We begin with a Zero Trust readiness assessment — mapping your current security posture, identifying gaps, and understanding your business risk priorities.</p>
       </div>
       <div class="engage-card">
         <div class="engage-num">02</div>
-        <div class="engage-icon"><i class="ti ti-layout-board" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
-        <h3>Design</h3>
+        <div class="engage-header">
+          <div class="engage-icon"><i class="ti ti-layout-board" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
+          <h3>Design</h3>
+        </div>
         <p>Our practitioners design a tailored Zero Trust architecture and roadmap — aligned to your industry, regulatory requirements, and budget.</p>
       </div>
       <div class="engage-card">
         <div class="engage-num">03</div>
-        <div class="engage-icon"><i class="ti ti-rocket" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
-        <h3>Deploy & Operate</h3>
+        <div class="engage-header">
+          <div class="engage-icon"><i class="ti ti-rocket" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
+          <h3>Deploy & Operate</h3>
+        </div>
         <p>We implement, test, and operationalize the solution — and remain your trusted partner for ongoing monitoring, threat hunting, and incident response.</p>
       </div>
     </div>
@@ -1055,14 +1116,6 @@
   <div class="contact-box">
     <a href="mailto:hello@aegiszerotech.com" class="btn btn-primary">hello@aegiszerotech.com</a>
     <a href="https://linkedin.com/company/aegiszerotech" target="_blank" class="btn btn-outline">LinkedIn</a>
-  </div>
-  <div class="contact-badges">
-    <span class="badge">🇸🇬 Singapore Pte. Ltd.</span>
-    <span class="badge">NIST SP 800-207</span>
-    <span class="badge">ISO 27001</span>
-    <span class="badge">OWASP</span>
-    <span class="badge">CIS Controls</span>
-    <span class="badge">SOC 2</span>
   </div>
 </section>
 
