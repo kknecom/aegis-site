@@ -246,6 +246,54 @@
 
     .stat .label { font-size: 0.82rem; color: var(--muted); }
 
+    /* ── VISION & MISSION ── */
+    #vision-mission {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      max-width: 100%;
+      padding: 5rem 2rem;
+    }
+
+    #vm-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .vm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .vm-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      border-top: 3px solid var(--accent);
+    }
+
+    .vm-icon {
+      width: 52px; height: 52px;
+      border-radius: 10px;
+      background: rgba(201,168,48,0.08);
+      border: 1px solid rgba(201,168,48,0.25);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .vm-card p {
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.8;
+      margin-top: 0.75rem;
+    }
+
+    @media (max-width: 768px) {
+      .vm-grid { grid-template-columns: 1fr; }
+    }
+
     /* ── ARMS ── */
     #arms { text-align: center; }
     #arms h2 { font-size: 2rem; margin-bottom: 0.75rem; }
@@ -524,6 +572,7 @@
   </a>
   <ul>
     <li><a href="#about">About</a></li>
+    <li><a href="#vision-mission">Vision & Mission</a></li>
     <li><a href="#arms">Our Arms</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#why">Why Aegis</a></li>
@@ -578,6 +627,24 @@
     <p>Founded by security practitioners, Aegis Zero Technologies bridges the gap between strategy and execution, ensuring that Zero Trust is not just a framework but a lived operational reality.</p>
   </div>
 </section>
+
+<!-- VISION & MISSION -->
+<div id="vision-mission">
+  <div id="vm-inner">
+    <div class="vm-grid">
+      <div class="vm-card">
+        <div class="vm-icon"><i class="ti ti-eye" aria-hidden="true" style="font-size:26px;color:#C8973A"></i></div>
+        <div class="tag">Vision</div>
+        <p>To be the most trusted partner and advisory in APAC — empowering organizations to operate fearlessly in a world of evolving threats.</p>
+      </div>
+      <div class="vm-card">
+        <div class="vm-icon"><i class="ti ti-rocket" aria-hidden="true" style="font-size:26px;color:#C8973A"></i></div>
+        <div class="tag">Mission</div>
+        <p>To deliver innovative, business-driven technology and consulting that protects organizations end-to-end, built on the principles.</p>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- OUR ARMS -->
 <section id="arms">
