@@ -217,10 +217,7 @@
 
     /* ── ABOUT ── */
     #about {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
+      max-width: 720px;
     }
 
     #about h2 { font-size: 2rem; margin-bottom: 1rem; }
@@ -274,9 +271,16 @@
       transform: translateY(-4px);
     }
 
-    .arm-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .arm-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
 
-    .arm-card h3 { font-size: 1.3rem; margin-bottom: 0.6rem; }
+    .arm-icon { font-size: 1.8rem; line-height: 1; }
+
+    .arm-card h3 { font-size: 1.3rem; margin-bottom: 0; }
     .arm-card p  { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.2rem; }
 
     .arm-card ul {
@@ -360,7 +364,14 @@
 
     .why-card:hover { border-color: var(--accent2); }
 
-    .why-card .icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .why-card .icon {
+      width: 48px; height: 48px;
+      border-radius: 10px;
+      background: rgba(201,168,48,0.1);
+      border: 1px solid rgba(201,168,48,0.25);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+    }
     .why-card h3 { font-size: 0.95rem; margin-bottom: 0.4rem; }
     .why-card p  { font-size: 0.85rem; color: var(--muted); }
 
@@ -566,24 +577,6 @@
     <p>Aegis Zero Technologies is a Zero Trust security company with two focused arms: a consulting practice and a technology solutions provider. We help enterprises design, implement, and operate security architectures that assume no implicit trust — inside or outside the perimeter.</p>
     <p>Founded by security practitioners, Aegis Zero Technologies bridges the gap between strategy and execution, ensuring that Zero Trust is not just a framework but a lived operational reality.</p>
   </div>
-  <div class="about-stats">
-    <div class="stat">
-      <div class="num">Zero</div>
-      <div class="label">Implicit Trust — ever</div>
-    </div>
-    <div class="stat">
-      <div class="num">2</div>
-      <div class="label">Specialized practice arms</div>
-    </div>
-    <div class="stat">
-      <div class="num">360°</div>
-      <div class="label">Security coverage</div>
-    </div>
-    <div class="stat">
-      <div class="num">NIST</div>
-      <div class="label">SP 800-207 aligned</div>
-    </div>
-  </div>
 </section>
 
 <!-- OUR ARMS -->
@@ -594,8 +587,10 @@
   <div class="gold-divider"></div>
   <div class="arms-grid">
     <div class="arm-card">
-      <div class="arm-icon">🧭</div>
-      <h3>AEGIS CONSULTING</h3>
+      <div class="arm-header">
+        <div class="arm-icon">🧭</div>
+        <h3>AEGIS CONSULTING</h3>
+      </div>
       <p>Strategic advisory and implementation services to guide your Zero Trust journey from assessment through execution.</p>
       <ul>
         <li>Zero Trust readiness assessments</li>
@@ -607,8 +602,10 @@
       </ul>
     </div>
     <div class="arm-card">
-      <div class="arm-icon">⚙️</div>
-      <h3>AEGIS SOLUTIONS</h3>
+      <div class="arm-header">
+        <div class="arm-icon">⚙️</div>
+        <h3>AEGIS SOLUTIONS</h3>
+      </div>
       <p>Technology deployment and managed services that turn Zero Trust strategy into running, monitored infrastructure.</p>
       <ul>
         <li>Identity &amp; Access Management (IAM/PAM)</li>
@@ -630,32 +627,26 @@
   <div class="gold-divider"></div>
   <div class="services-grid">
     <div class="service-card">
-      <div class="icon">🔐</div>
       <h3>Identity &amp; Access</h3>
       <p>MFA, SSO, privileged access management, and continuous identity verification across all users and devices.</p>
     </div>
     <div class="service-card">
-      <div class="icon">🌐</div>
       <h3>Network Segmentation</h3>
       <p>Micro-segmentation and Software-Defined Perimeter (SDP) to eliminate lateral movement risk.</p>
     </div>
     <div class="service-card">
-      <div class="icon">💻</div>
       <h3>Endpoint Security</h3>
       <p>Device trust enforcement, EDR deployment, and posture-based access controls for every endpoint.</p>
     </div>
     <div class="service-card">
-      <div class="icon">☁️</div>
       <h3>Cloud Security</h3>
       <p>Cloud-native Zero Trust controls for AWS, Azure, and GCP workloads, APIs, and data pipelines.</p>
     </div>
     <div class="service-card">
-      <div class="icon">📊</div>
       <h3>Monitoring &amp; Analytics</h3>
       <p>Real-time threat detection, SIEM integration, and behavioral analytics to surface anomalies fast.</p>
     </div>
     <div class="service-card">
-      <div class="icon">📋</div>
       <h3>Compliance &amp; Governance</h3>
       <p>Frameworks and controls mapped to NIST SP 800-207, ISO 27001, SOC 2, and industry regulations.</p>
     </div>
@@ -671,24 +662,24 @@
     <div class="gold-divider"></div>
     <div class="why-grid">
       <div class="why-card">
-        <div class="icon">🎯</div>
+        <div class="icon"><i class="ti ti-lock-check" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
         <h3>Zero Trust–Only Focus</h3>
         <p>We do one thing and do it deeply — no generalist IT services, no distraction.</p>
       </div>
       <div class="why-card">
-        <div class="icon">🤝</div>
+        <div class="icon"><i class="ti ti-arrows-exchange" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
         <h3>Strategy to Execution</h3>
         <p>Both consulting and solutions under one roof means no hand-off gaps.</p>
       </div>
       <div class="why-card">
-        <div class="icon">🏗️</div>
+        <div class="icon"><i class="ti ti-user-shield" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
         <h3>Practitioner-Led</h3>
         <p>Founded and staffed by security engineers who have built and run these systems.</p>
       </div>
       <div class="why-card">
-        <div class="icon">📐</div>
+        <div class="icon"><i class="ti ti-building-bank" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
         <h3>Standards-Aligned</h3>
-        <p>Every engagement maps to NIST SP 800-207 and recognized compliance frameworks.</p>
+        <p>Every engagement is aligned to industry standards — NIST SP 800-207, OWASP, CIS Controls, ISO 27001, and SOC 2.</p>
       </div>
     </div>
   </div>
