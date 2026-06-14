@@ -514,6 +514,185 @@
       margin: 0 auto 3rem;
     }
 
+    /* ── SPEC SERVICES ── */
+    .spec-grid { grid-template-columns: repeat(3, 1fr) !important; }
+
+    .spec-card { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .spec-icon {
+      width: 52px; height: 52px;
+      border-radius: 10px;
+      background: rgba(201,168,48,0.08);
+      border: 1px solid rgba(201,168,48,0.25);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .spec-list li {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .spec-list li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* ── PRODUCTS ── */
+    #products {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      max-width: 100%;
+      padding: 6rem 2rem;
+    }
+
+    #products-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    #products-inner h2 { font-size: 2rem; margin-bottom: 0.75rem; }
+    #products-inner > p { color: var(--muted); max-width: 560px; margin: 0 auto 3rem; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      text-align: left;
+    }
+
+    .product-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      border-top: 3px solid var(--accent);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .product-card:hover { transform: translateY(-4px); }
+
+    .product-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .product-icon {
+      width: 52px; height: 52px;
+      border-radius: 10px;
+      background: rgba(201,168,48,0.08);
+      border: 1px solid rgba(201,168,48,0.25);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .product-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .product-type {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .product-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
+
+    /* ── ENGAGE ── */
+    #engage {
+      max-width: 100%;
+      padding: 6rem 2rem;
+    }
+
+    #engage-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    #engage-inner h2 { font-size: 2rem; margin-bottom: 0.75rem; }
+    #engage-inner > p { color: var(--muted); max-width: 560px; margin: 0 auto 3rem; }
+
+    .engage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      text-align: left;
+    }
+
+    .engage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      position: relative;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .engage-card:hover { border-color: var(--accent2); transform: translateY(-4px); }
+
+    .engage-num {
+      font-size: 3rem;
+      font-weight: 700;
+      color: rgba(201,168,48,0.15);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .engage-icon {
+      width: 48px; height: 48px;
+      border-radius: 10px;
+      background: rgba(201,168,48,0.08);
+      border: 1px solid rgba(201,168,48,0.25);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .engage-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .engage-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* ── CONTACT BADGES ── */
+    .contact-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 12px;
+      background: var(--surface);
+    }
+
+    @media (max-width: 768px) {
+      .spec-grid { grid-template-columns: 1fr !important; }
+      .products-grid { grid-template-columns: 1fr; }
+      .engage-grid { grid-template-columns: 1fr; }
+    }
+
     /* ── FOOTER ── */
     footer {
       border-top: 1px solid var(--border);
@@ -575,6 +754,7 @@
     <li><a href="#vision-mission">Vision & Mission</a></li>
     <li><a href="#arms">Our Arms</a></li>
     <li><a href="#services">Services</a></li>
+    <li><a href="#products">Products</a></li>
     <li><a href="#why">Why Aegis</a></li>
     <li><a href="#values">Values</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -640,7 +820,7 @@
       <div class="vm-card">
         <div class="vm-icon"><i class="ti ti-rocket" aria-hidden="true" style="font-size:26px;color:#C8973A"></i></div>
         <div class="tag">Mission</div>
-        <p>To deliver innovative, business-driven technology and consulting that protects organizations end-to-end, built on the principles.</p>
+        <p>To deliver innovative, business-driven technology and consulting that protects organizations end-to-end, built on the principles of Zero Trust — through vulnerability management, threat hunting, and incident response.</p>
       </div>
     </div>
   </div>
@@ -690,35 +870,88 @@
 <section id="services">
   <div class="tag">Core Services</div>
   <h2>What We Do</h2>
-  <p>Specialized capabilities across every layer of the Zero Trust model.</p>
+  <p>Three specialized capabilities that together deliver complete, proactive security coverage for your organization.</p>
   <div class="gold-divider"></div>
-  <div class="services-grid">
-    <div class="service-card">
-      <h3>Identity &amp; Access</h3>
-      <p>MFA, SSO, privileged access management, and continuous identity verification across all users and devices.</p>
+  <div class="services-grid spec-grid">
+    <div class="service-card spec-card">
+      <div class="spec-icon"><i class="ti ti-scan" aria-hidden="true" style="font-size:28px;color:#C8973A"></i></div>
+      <h3>Vulnerability Management</h3>
+      <p>Continuous scanning and assessment to identify, prioritize, and remediate vulnerabilities before attackers exploit them. We go beyond point-in-time scans — delivering an ongoing risk reduction programme aligned to CIS and NIST controls.</p>
+      <ul class="spec-list">
+        <li>Network &amp; application vulnerability scanning</li>
+        <li>Risk-based prioritization</li>
+        <li>Remediation tracking &amp; reporting</li>
+        <li>Compliance-ready dashboards</li>
+      </ul>
     </div>
-    <div class="service-card">
-      <h3>Network Segmentation</h3>
-      <p>Micro-segmentation and Software-Defined Perimeter (SDP) to eliminate lateral movement risk.</p>
+    <div class="service-card spec-card">
+      <div class="spec-icon"><i class="ti ti-crosshair" aria-hidden="true" style="font-size:28px;color:#C8973A"></i></div>
+      <h3>Threat Hunting</h3>
+      <p>Proactive, human-led threat hunting that goes beyond automated detection — seeking out adversaries who have already bypassed your defences. Our practitioners use behavioral analytics, threat intelligence, and Zero Trust telemetry to find what others miss.</p>
+      <ul class="spec-list">
+        <li>Hypothesis-driven hunting operations</li>
+        <li>Behavioural anomaly detection</li>
+        <li>Threat intelligence integration</li>
+        <li>MITRE ATT&amp;CK framework alignment</li>
+      </ul>
     </div>
-    <div class="service-card">
-      <h3>Endpoint Security</h3>
-      <p>Device trust enforcement, EDR deployment, and posture-based access controls for every endpoint.</p>
-    </div>
-    <div class="service-card">
-      <h3>Cloud Security</h3>
-      <p>Cloud-native Zero Trust controls for AWS, Azure, and GCP workloads, APIs, and data pipelines.</p>
-    </div>
-    <div class="service-card">
-      <h3>Monitoring &amp; Analytics</h3>
-      <p>Real-time threat detection, SIEM integration, and behavioral analytics to surface anomalies fast.</p>
-    </div>
-    <div class="service-card">
-      <h3>Compliance &amp; Governance</h3>
-      <p>Frameworks and controls mapped to NIST SP 800-207, ISO 27001, SOC 2, and industry regulations.</p>
+    <div class="service-card spec-card">
+      <div class="spec-icon"><i class="ti ti-alert-triangle" aria-hidden="true" style="font-size:28px;color:#C8973A"></i></div>
+      <h3>Incident Response</h3>
+      <p>When a breach occurs, speed and precision matter. Our incident response team delivers rapid containment, forensic investigation, and full recovery — minimizing business impact and hardening your environment against recurrence.</p>
+      <ul class="spec-list">
+        <li>24/7 incident triage &amp; containment</li>
+        <li>Digital forensics &amp; root cause analysis</li>
+        <li>Eradication &amp; recovery planning</li>
+        <li>Post-incident hardening review</li>
+      </ul>
     </div>
   </div>
 </section>
+
+<!-- PRODUCTS -->
+<div id="products">
+  <div id="products-inner">
+    <div class="tag">Our Products</div>
+    <h2>Built In-House. Proven in the Field.</h2>
+    <p>Purpose-built security products developed by our practitioners — not off-the-shelf rebrands.</p>
+    <div class="gold-divider"></div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-header">
+          <div class="product-icon"><i class="ti ti-scan" aria-hidden="true" style="font-size:26px;color:#C8973A"></i></div>
+          <div>
+            <div class="product-name">AegisScan</div>
+            <div class="product-type">Vulnerability Management Platform</div>
+          </div>
+        </div>
+        <p>Continuous, automated vulnerability scanning and risk prioritization — giving your team a real-time view of your attack surface with actionable remediation guidance.</p>
+        <ul class="spec-list">
+          <li>Continuous asset discovery &amp; scanning</li>
+          <li>CVSS-based risk scoring &amp; prioritization</li>
+          <li>Executive &amp; technical reporting</li>
+          <li>Integrates with existing SIEM &amp; ticketing tools</li>
+        </ul>
+      </div>
+      <div class="product-card">
+        <div class="product-header">
+          <div class="product-icon"><i class="ti ti-alert-triangle" aria-hidden="true" style="font-size:26px;color:#C8973A"></i></div>
+          <div>
+            <div class="product-name">AegisIR</div>
+            <div class="product-type">Incident Response Platform</div>
+          </div>
+        </div>
+        <p>A structured incident response platform that guides your team from detection through containment, eradication, and recovery — with full audit trails for compliance reporting.</p>
+        <ul class="spec-list">
+          <li>Guided IR playbooks &amp; workflows</li>
+          <li>Evidence collection &amp; chain of custody</li>
+          <li>Real-time collaboration for response teams</li>
+          <li>Post-incident timeline &amp; lessons learned</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- WHY AEGIS -->
 <div id="why">
@@ -784,14 +1017,52 @@
   </div>
 </div>
 
+<!-- HOW WE ENGAGE -->
+<div id="engage">
+  <div id="engage-inner">
+    <div class="tag">How We Work</div>
+    <h2>Simple. Structured. Effective.</h2>
+    <p>Every engagement follows a proven three-step process — from understanding your environment to full deployment and beyond.</p>
+    <div class="gold-divider"></div>
+    <div class="engage-grid">
+      <div class="engage-card">
+        <div class="engage-num">01</div>
+        <div class="engage-icon"><i class="ti ti-search" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
+        <h3>Assess</h3>
+        <p>We begin with a Zero Trust readiness assessment — mapping your current security posture, identifying gaps, and understanding your business risk priorities.</p>
+      </div>
+      <div class="engage-card">
+        <div class="engage-num">02</div>
+        <div class="engage-icon"><i class="ti ti-layout-board" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
+        <h3>Design</h3>
+        <p>Our practitioners design a tailored Zero Trust architecture and roadmap — aligned to your industry, regulatory requirements, and budget.</p>
+      </div>
+      <div class="engage-card">
+        <div class="engage-num">03</div>
+        <div class="engage-icon"><i class="ti ti-rocket" aria-hidden="true" style="font-size:24px;color:#C8973A"></i></div>
+        <h3>Deploy & Operate</h3>
+        <p>We implement, test, and operationalize the solution — and remain your trusted partner for ongoing monitoring, threat hunting, and incident response.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- CONTACT -->
 <section id="contact">
   <div class="tag">Get Started</div>
   <h2>Ready to build Zero Trust?</h2>
-  <p>Whether you're starting an assessment or deploying a full Zero Trust architecture, we're here to help.</p>
+  <p>Trusted by organizations across APAC. Incorporated in Singapore. We respond to every inquiry within 24 hours.</p>
   <div class="contact-box">
     <a href="mailto:hello@aegiszerotech.com" class="btn btn-primary">hello@aegiszerotech.com</a>
-    <a href="#arms" class="btn btn-outline">Explore Our Services</a>
+    <a href="https://linkedin.com/company/aegiszerotech" target="_blank" class="btn btn-outline">LinkedIn</a>
+  </div>
+  <div class="contact-badges">
+    <span class="badge">🇸🇬 Singapore Pte. Ltd.</span>
+    <span class="badge">NIST SP 800-207</span>
+    <span class="badge">ISO 27001</span>
+    <span class="badge">OWASP</span>
+    <span class="badge">CIS Controls</span>
+    <span class="badge">SOC 2</span>
   </div>
 </section>
 
