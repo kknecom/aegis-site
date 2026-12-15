@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aegis Zero Technologies — Zero Trust Security</title>
+  <title>Aegis Trust Technology — Zero Trust Security</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
   <style>
     :root {
@@ -575,6 +575,54 @@
       color: var(--accent);
     }
 
+    /* ── USE CASE BLOCK ── */
+    .use-case-block {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .use-case-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .use-case-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .uc-tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: rgba(201,168,48,0.06);
+      border: 1px solid rgba(201,168,48,0.18);
+      border-radius: 4px;
+      padding: 3px 9px;
+    }
+
+    .use-case-scenario {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.6;
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+    }
+
+    .use-case-scenario .ti {
+      color: var(--accent);
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
     /* ── PRODUCTS ── */
     #products {
       background: var(--surface);
@@ -779,7 +827,7 @@
             font-weight="700" font-size="48" fill="#e8ecf4" letter-spacing="8">AEGIS</text>
       <text x="136" y="100"
             font-family="Arial, Helvetica, sans-serif"
-            font-weight="400" font-size="22" fill="#C8973A" letter-spacing="6">ZERO TECHNOLOGIES</text>
+            font-weight="400" font-size="22" fill="#C8973A" letter-spacing="6">TRUST TECHNOLOGY</text>
     </svg>
   </a>
   <ul>
@@ -816,7 +864,7 @@
   </div>
   <div class="tag">Zero Trust Security</div>
   <h1>Secure Your Enterprise with<br/><em>Zero Trust Architecture</em></h1>
-  <p>Aegis Zero Technologies delivers end-to-end Zero Trust strategy, consulting, and technology solutions — built for organizations that cannot afford to compromise on security.</p>
+  <p>Aegis Trust Technology delivers end-to-end Zero Trust strategy, consulting, and technology solutions — built for organizations that cannot afford to compromise on security.</p>
   <div class="hero-cta">
     <a href="#services" class="hero-cta-item">
       <span class="hero-cta-icon">⚙️</span>
@@ -836,8 +884,8 @@
   <div>
     <div class="tag">About Us</div>
     <h2>Born from the need for trustworthy security</h2>
-    <p>Aegis Zero Technologies is a Zero Trust security company with two focused arms: a consulting practice and a technology solutions provider. We help enterprises design, implement, and operate security architectures that assume no implicit trust — inside or outside the perimeter.</p>
-    <p>Founded by security practitioners, Aegis Zero Technologies bridges the gap between strategy and execution, ensuring that Zero Trust is not just a framework but a lived operational reality.</p>
+    <p>Aegis Trust Technology is a Zero Trust security company with two focused arms: a consulting practice and a technology solutions provider. We help enterprises design, implement, and operate security architectures that assume no implicit trust — inside or outside the perimeter.</p>
+    <p>Founded by security practitioners, Aegis Trust Technology bridges the gap between strategy and execution, ensuring that Zero Trust is not just a framework but a lived operational reality.</p>
   </div>
 </section>
 
@@ -926,6 +974,15 @@
         <li>Remediation tracking &amp; reporting</li>
         <li>Compliance-ready dashboards</li>
       </ul>
+      <div class="use-case-block">
+        <div class="use-case-label">Who it's for</div>
+        <div class="use-case-tags">
+          <span class="uc-tag">Enterprises with complex IT infrastructure</span>
+          <span class="uc-tag">Compliance-driven organizations</span>
+          <span class="uc-tag">Security teams preparing for audits</span>
+        </div>
+        <p class="use-case-scenario"><i class="ti ti-bulb" aria-hidden="true"></i> Ideal for organizations that need to demonstrate continuous risk reduction to auditors, regulators, or executive leadership — without disrupting operations.</p>
+      </div>
     </div>
     <div class="service-card spec-card">
       <div class="spec-header">
@@ -939,6 +996,15 @@
         <li>Threat intelligence integration</li>
         <li>MITRE ATT&amp;CK framework alignment</li>
       </ul>
+      <div class="use-case-block">
+        <div class="use-case-label">Who it's for</div>
+        <div class="use-case-tags">
+          <span class="uc-tag">Organizations with mature security posture</span>
+          <span class="uc-tag">Regulated industries (finance, healthcare)</span>
+          <span class="uc-tag">Teams that have experienced prior breaches</span>
+        </div>
+        <p class="use-case-scenario"><i class="ti ti-bulb" aria-hidden="true"></i> Ideal for organizations that have SIEM and EDR in place but want a human-led layer to detect lateral movement, insider threats, and advanced persistent threats that tools alone miss.</p>
+      </div>
     </div>
     <div class="service-card spec-card">
       <div class="spec-header">
@@ -952,6 +1018,15 @@
         <li>Eradication &amp; recovery planning</li>
         <li>Post-incident hardening review</li>
       </ul>
+      <div class="use-case-block">
+        <div class="use-case-label">Who it's for</div>
+        <div class="use-case-tags">
+          <span class="uc-tag">Organizations under active attack</span>
+          <span class="uc-tag">Legal &amp; compliance teams needing forensics</span>
+          <span class="uc-tag">Any business that suspects a breach</span>
+        </div>
+        <p class="use-case-scenario"><i class="ti ti-bulb" aria-hidden="true"></i> Ideal for any organization facing ransomware, data exfiltration, or business email compromise — and those who want a retainer-based IR partner ready before incidents happen.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -979,6 +1054,15 @@
           <li>Executive &amp; technical reporting</li>
           <li>Integrates with existing SIEM &amp; ticketing tools</li>
         </ul>
+        <div class="use-case-block">
+          <div class="use-case-label">Who it's for</div>
+          <div class="use-case-tags">
+            <span class="uc-tag">Security &amp; IT operations teams</span>
+            <span class="uc-tag">Compliance &amp; risk officers</span>
+            <span class="uc-tag">Organizations in regulated sectors</span>
+          </div>
+          <p class="use-case-scenario"><i class="ti ti-bulb" aria-hidden="true"></i> Built for teams that need continuous attack surface visibility — not just quarterly scans — with reporting that speaks to both engineers and executives.</p>
+        </div>
       </div>
       <div class="product-card">
         <div class="product-header">
@@ -995,6 +1079,15 @@
           <li>Real-time collaboration for response teams</li>
           <li>Post-incident timeline &amp; lessons learned</li>
         </ul>
+        <div class="use-case-block">
+          <div class="use-case-label">Who it's for</div>
+          <div class="use-case-tags">
+            <span class="uc-tag">SOC &amp; incident response teams</span>
+            <span class="uc-tag">Legal &amp; compliance stakeholders</span>
+            <span class="uc-tag">MSSPs managing multiple clients</span>
+          </div>
+          <p class="use-case-scenario"><i class="ti ti-bulb" aria-hidden="true"></i> Built for teams that need structured, auditable IR workflows — from the first alert to the post-incident board report — with no critical step missed under pressure.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -1003,9 +1096,9 @@
 <!-- WHY AEGIS -->
 <div id="why">
   <div id="why-inner">
-    <div class="tag">Why Aegis Zero Technologies</div>
+    <div class="tag">Why Aegis Trust Technology</div>
     <h2>Security without compromise</h2>
-    <p>What sets Aegis Zero Technologies apart in a crowded market of security vendors and consultancies.</p>
+    <p>What sets Aegis Trust Technology apart in a crowded market of security vendors and consultancies.</p>
     <div class="gold-divider"></div>
     <div class="why-grid">
       <div class="why-card">
@@ -1045,7 +1138,7 @@
   <div id="values-inner">
     <div class="tag">Core Values</div>
     <h2>What We Stand For</h2>
-    <p>Four principles that guide every engagement, every decision, and every team member at Aegis Zero Technologies.</p>
+    <p>Four principles that guide every engagement, every decision, and every team member at Aegis Trust Technology.</p>
     <div class="gold-divider"></div>
     <div class="values-grid">
       <div class="value-card">
@@ -1114,8 +1207,8 @@
   <h2>Ready to build Zero Trust?</h2>
   <p>Trusted by organizations across APAC. Incorporated in Singapore. We respond to every inquiry within 24 hours.</p>
   <div class="contact-box">
-    <a href="mailto:hello@aegiszerotech.com" class="btn btn-primary">hello@aegiszerotech.com</a>
-    <a href="https://linkedin.com/company/aegiszerotech" target="_blank" class="btn btn-outline">LinkedIn</a>
+    <a href="mailto:hello@aegisring.com" class="btn btn-primary">hello@aegisring.com</a>
+    <a href="https://linkedin.com/company/aegisring" target="_blank" class="btn btn-outline">LinkedIn</a>
   </div>
 </section>
 
@@ -1136,7 +1229,7 @@
     <line x1="90" y1="92" x2="70" y2="36" stroke="#C8973A" stroke-width="8" stroke-linecap="round"/>
     <line x1="54" y1="71" x2="86" y2="71" stroke="#C8973A" stroke-width="4.5" stroke-linecap="round"/>
   </svg>
-  <span>&copy; 2026 Aegis Zero Technologies Pte. Ltd. All rights reserved. &nbsp;|&nbsp; aegiszerotech.com</span>
+  <span>&copy; 2026 Aegis Trust Technology Pte. Ltd. All rights reserved. &nbsp;|&nbsp; aegisring.com</span>
 </footer>
 
 </body>
