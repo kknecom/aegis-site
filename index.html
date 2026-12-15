@@ -877,15 +877,6 @@
       border-radius: 4px;
     }
 
-    .scope-note {
-      max-width: 760px;
-      margin: 2rem auto 0;
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.6;
-    }
-    .scope-note .ti { color: var(--accent); margin-right: 0.25rem; }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -1006,6 +997,77 @@
     @media (max-width: 480px) {
       .services-grid { grid-template-columns: 1fr; }
       .why-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── RESPONSIVE PASS: fluid sizing for phone, tablet and desktop ── */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body { overflow-wrap: break-word; }
+    img, svg { max-width: 100%; }
+
+    /* fluid section spacing */
+    section { padding: clamp(3.25rem, 8vw, 6rem) clamp(1rem, 4vw, 2rem); }
+    #vision-mission, #products, #why, #values, #engage { padding-left: clamp(1rem, 4vw, 2rem); padding-right: clamp(1rem, 4vw, 2rem); }
+    #products, #why, #values, #engage { padding-top: clamp(3.25rem, 8vw, 6rem); padding-bottom: clamp(3.25rem, 8vw, 6rem); }
+    #vision-mission { padding-top: clamp(2.5rem, 6vw, 5rem); padding-bottom: clamp(2.5rem, 6vw, 5rem); }
+    nav { padding-left: max(clamp(1rem, 3vw, 2.5rem), env(safe-area-inset-left)); padding-right: max(clamp(1rem, 3vw, 2.5rem), env(safe-area-inset-right)); }
+
+    /* fluid type */
+    #about h2, #arms h2, #services h2, #products-inner h2, #why-inner h2, #values-inner h2, #engage-inner h2, #contact h2 {
+      font-size: clamp(1.45rem, 1.1rem + 1.8vw, 2rem);
+    }
+    #hero { padding: clamp(4rem, 9vw, 7rem) clamp(1rem, 4vw, 2rem) clamp(3rem, 7vw, 6rem); }
+    #hero h1 { font-size: clamp(1.75rem, 1.2rem + 3vw, 3.3rem); }
+    #hero p { font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1rem); }
+    .hero-cta-label { font-size: clamp(0.85rem, 0.8rem + 0.3vw, 0.95rem); }
+    p, li { hyphens: manual; }
+
+    /* grids: desktop -> tablet -> phone */
+    .services-grid, .spec-grid { grid-template-columns: repeat(3, 1fr) !important; }
+    .why-grid, .values-grid { grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 1100px) {
+      .services-grid, .spec-grid { grid-template-columns: repeat(2, 1fr) !important; }
+      .why-grid, .values-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .engage-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .services-grid, .spec-grid { grid-template-columns: 1fr !important; }
+      .arms-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .why-grid, .values-grid { grid-template-columns: 1fr; }
+    }
+
+    /* touch targets and long text */
+    .btn, .hero-cta-item, .theme-toggle, .nav-toggle { min-height: 44px; }
+    .btn { max-width: 100%; text-align: center; overflow-wrap: anywhere; }
+    .contact-box { display: flex; width: 100%; max-width: 100%; }
+    .hero-cta { max-width: min(100%, 520px); }
+    .footer-links { gap: 0.5rem 1.25rem; }
+    footer a { padding: 0.25rem 0; display: inline-block; }
+
+    /* phones */
+    @media (max-width: 600px) {
+      .hero-cta { flex-direction: column; width: 100%; }
+      .hero-cta-item { padding: 1.25rem 1rem; }
+      .hero-cta-item:last-child { border-left: none; border-top: 1px solid var(--border); }
+      .tag { font-size: 0.72rem; letter-spacing: 0.1em; }
+      .spec-card, .service-card, .arm-card, .product-card, .engage-card, .value-card, .why-card { padding-left: 1.15rem; padding-right: 1.15rem; }
+      footer { flex-direction: column; text-align: center; padding: 1.5rem 1rem; }
+      .nav-logo svg { width: 190px; }
+      .layers-art { max-width: 320px; }
+    }
+    @media (max-width: 360px) {
+      .nav-logo svg { width: 160px; }
+      .theme-toggle { padding: 0.4rem 0.6rem; margin-left: 0.5rem; }
+    }
+
+    /* large screens: a little more room */
+    @media (min-width: 1500px) {
+      section, .hero-grid, #vm-inner, #products-inner, #why-inner, #values-inner, #engage-inner { max-width: 1200px; }
     }
   </style>
 </head>
@@ -1264,7 +1326,6 @@
       <p class="card-note">Delivered as design and deployment; your team monitors the alerts. Low noise by nature, because legitimate users have no reason to touch a decoy.</p>
     </div>
   </div>
-  <p class="scope-note"><i class="ti ti-info-circle" aria-hidden="true"></i> Aegis is a new firm. Penetration testing and managed SOC monitoring are licensed activities in Singapore, and we will offer them only once the required licences are in place.</p>
 </section>
 
 <!-- PRODUCTS -->
@@ -1348,7 +1409,6 @@
         <p>Our work is structured around recognised guidance — NIST SP 800-207, CIS Controls, and OWASP.</p>
       </div>
     </div>
-    <p class="scope-note">Framework names describe the guidance our work is structured around. Aegis does not currently hold ISO/IEC 27001, SOC 2 or other third-party certifications, and NIST, CIS and OWASP do not endorse vendors or services.</p>
   </div>
 </div>
 
