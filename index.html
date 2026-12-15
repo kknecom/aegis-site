@@ -43,7 +43,7 @@
       if (t) t.setAttribute('content', dark ? '#07101f' : '#ffffff');
     })();
   </script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.59.0/tabler-icons.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.59.0/dist/tabler-icons.min.css"/>
   <style>
     :root {
       --bg:       #ffffff;
@@ -693,52 +693,14 @@
       color: var(--accent);
     }
 
-    /* ── USE CASE BLOCK ── */
-    .use-case-block {
+    /* ── CARD NOTE ── */
+    .card-note {
       margin-top: 1.25rem;
       padding-top: 1.25rem;
       border-top: 1px solid var(--border);
-    }
-
-    .use-case-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.6rem;
-    }
-
-    .use-case-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .uc-tag {
-      font-size: 0.75rem;
-      color: var(--muted);
-      background: rgba(201,168,48,0.06);
-      border: 1px solid rgba(201,168,48,0.18);
-      border-radius: 4px;
-      padding: 3px 9px;
-    }
-
-    .use-case-scenario {
       font-size: 0.83rem;
       color: var(--muted);
       line-height: 1.6;
-      display: flex;
-      gap: 0.5rem;
-      align-items: flex-start;
-    }
-
-    .use-case-scenario .ti {
-      color: var(--accent);
-      font-size: 1rem;
-      flex-shrink: 0;
-      margin-top: 1px;
     }
 
     /* ── PRODUCTS ── */
@@ -1266,15 +1228,6 @@
         <li>Remediation tracking &amp; reporting</li>
         <li>Compliance-ready dashboards</li>
       </ul>
-      <div class="use-case-block">
-        <div class="use-case-label">Who it's for</div>
-        <div class="use-case-tags">
-          <span class="uc-tag">Enterprises with complex IT infrastructure</span>
-          <span class="uc-tag">Compliance-driven organisations</span>
-          <span class="uc-tag">Security teams preparing for audits</span>
-        </div>
-        <p class="use-case-scenario"><i class="ti ti-bulb" aria-hidden="true"></i> Ideal for organisations that need to demonstrate continuous risk reduction to auditors, regulators, or executive leadership — without disrupting operations.</p>
-      </div>
     </div>
     <div class="service-card spec-card">
       <div class="spec-header">
@@ -1288,15 +1241,6 @@
         <li>Threat intelligence integration</li>
         <li>MITRE ATT&amp;CK framework alignment</li>
       </ul>
-      <div class="use-case-block">
-        <div class="use-case-label">Who it's for</div>
-        <div class="use-case-tags">
-          <span class="uc-tag">Organisations with mature security posture</span>
-          <span class="uc-tag">Regulated industries (finance, healthcare)</span>
-          <span class="uc-tag">Teams that have experienced prior breaches</span>
-        </div>
-        <p class="use-case-scenario"><i class="ti ti-bulb" aria-hidden="true"></i> Ideal for organisations that have SIEM and EDR in place but want a human-led layer to detect lateral movement, insider threats, and advanced persistent threats that tools alone miss.</p>
-      </div>
     </div>
     <div class="service-card spec-card">
       <div class="spec-header">
@@ -1310,15 +1254,6 @@
         <li>Eradication &amp; recovery planning</li>
         <li>Post-incident hardening review</li>
       </ul>
-      <div class="use-case-block">
-        <div class="use-case-label">Who it's for</div>
-        <div class="use-case-tags">
-          <span class="uc-tag">Organisations under active attack</span>
-          <span class="uc-tag">Legal &amp; compliance teams needing forensics</span>
-          <span class="uc-tag">Any business that suspects a breach</span>
-        </div>
-        <p class="use-case-scenario"><i class="ti ti-bulb" aria-hidden="true"></i> Ideal for any organisation facing ransomware, data exfiltration, or business email compromise — and those who want a retainer-based IR partner ready before incidents happen.</p>
-      </div>
     </div>
     <div class="service-card spec-card">
       <div class="spec-header">
@@ -1333,15 +1268,6 @@
         <li>Reviews referenced to CSA&rsquo;s guidance on securing AI systems</li>
         <li>Policy and governance for AI adoption</li>
       </ul>
-      <div class="use-case-block">
-        <div class="use-case-label">Who it's for</div>
-        <div class="use-case-tags">
-          <span class="uc-tag">Organisations adopting generative AI</span>
-          <span class="uc-tag">Teams building AI applications and agents</span>
-          <span class="uc-tag">Risk and compliance leaders</span>
-        </div>
-        <p class="use-case-scenario"><i class="ti ti-bulb" aria-hidden="true"></i> Ideal for organisations rolling out copilots, chatbots, or AI agents that need to know which data these systems can reach and what they are allowed to do.</p>
-      </div>
     </div>
     <div class="service-card spec-card">
       <div class="spec-header">
@@ -1355,15 +1281,6 @@
         <li>Encryption and key management review</li>
         <li>Data protection review against PDPA obligations</li>
       </ul>
-      <div class="use-case-block">
-        <div class="use-case-label">Who it's for</div>
-        <div class="use-case-tags">
-          <span class="uc-tag">Organisations handling customer or personal data</span>
-          <span class="uc-tag">Regulated and data-heavy industries</span>
-          <span class="uc-tag">Teams preparing for audits or data-protection reviews</span>
-        </div>
-        <p class="use-case-scenario"><i class="ti ti-bulb" aria-hidden="true"></i> Ideal for organisations that need to know where personal and sensitive data sits, who can reach it, and how to reduce exposure before an audit or an incident.</p>
-      </div>
     </div>
     <div class="service-card spec-card">
       <div class="spec-header">
@@ -1377,15 +1294,7 @@
         <li>Alert routing into your own security team</li>
         <li>Response playbooks for decoy alerts</li>
       </ul>
-      <div class="use-case-block">
-        <div class="use-case-label">Who it's for</div>
-        <div class="use-case-tags">
-          <span class="uc-tag">Teams with SIEM or EDR already in place</span>
-          <span class="uc-tag">Organisations concerned about lateral movement</span>
-          <span class="uc-tag">Regulated industries</span>
-        </div>
-        <p class="use-case-scenario"><i class="ti ti-bulb" aria-hidden="true"></i> Delivered as design and deployment; your team monitors the alerts. Low noise by nature, because legitimate users have no reason to touch a decoy.</p>
-      </div>
+      <p class="card-note">Delivered as design and deployment; your team monitors the alerts. Low noise by nature, because legitimate users have no reason to touch a decoy.</p>
     </div>
   </div>
   <p class="scope-note"><i class="ti ti-info-circle" aria-hidden="true"></i> Aegis is a new firm. Penetration testing and managed SOC monitoring are licensed activities in Singapore, and we will offer them only once the required licences are in place.</p>
@@ -1414,15 +1323,6 @@
           <li>Executive &amp; technical reporting</li>
           <li>Integrates with existing SIEM &amp; ticketing tools</li>
         </ul>
-        <div class="use-case-block">
-          <div class="use-case-label">Who it's for</div>
-          <div class="use-case-tags">
-            <span class="uc-tag">Security &amp; IT operations teams</span>
-            <span class="uc-tag">Compliance &amp; risk officers</span>
-            <span class="uc-tag">Organisations in regulated sectors</span>
-          </div>
-          <p class="use-case-scenario"><i class="ti ti-bulb" aria-hidden="true"></i> Built for teams that need continuous attack surface visibility — not just quarterly scans — with reporting that speaks to both engineers and executives.</p>
-        </div>
       </div>
       <div class="product-card">
         <div class="product-header">
@@ -1439,15 +1339,6 @@
           <li>Real-time collaboration for response teams</li>
           <li>Post-incident timeline &amp; lessons learned</li>
         </ul>
-        <div class="use-case-block">
-          <div class="use-case-label">Who it's for</div>
-          <div class="use-case-tags">
-            <span class="uc-tag">SOC &amp; incident response teams</span>
-            <span class="uc-tag">Legal &amp; compliance stakeholders</span>
-            <span class="uc-tag">MSSPs managing multiple clients</span>
-          </div>
-          <p class="use-case-scenario"><i class="ti ti-bulb" aria-hidden="true"></i> Built for teams that need structured, auditable IR workflows — from the first alert to the post-incident board report — with no critical step missed under pressure.</p>
-        </div>
       </div>
     </div>
   </div>

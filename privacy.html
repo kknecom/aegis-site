@@ -10,17 +10,33 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="shortcut icon" href="favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <script>
+    (function () {
+      var m = 'system';
+      try { m = localStorage.getItem('aegis-theme') || 'system'; } catch (e) {}
+      var dark = m === 'dark' || (m === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
   <style>
-    :root { --navy:#0d1f3c; --gold:#96760e; --gold-bright:#c9a830; --text:#0d1b33; --muted:#54647f; --border:#dce3ee; --surface:#f3f6fb; }
+    :root { --navy:#0d1f3c; --gold:#7d6209; --gold-bright:#c9a830; --text:#0d1b33; --muted:#54647f; --border:#dce3ee; --surface:#f3f6fb; }
+    :root { --bg:#ffffff; --hdr:#0d1f3c; --body:#26354d; color-scheme: light; }
+    html[data-theme="dark"] {
+      --bg:#07101f; --navy:#e8ecf4; --gold:#c9a830; --text:#e8ecf4; --body:#c4cfe3; --muted:#8fa3c2;
+      --border:#1a2d4a; --surface:#0d1a30; color-scheme: dark;
+    }
+    .theme-toggle { font: inherit; font-size:.8rem; font-weight:600; color:#c9d4e8; background:transparent; border:1px solid #3a4f73; border-radius:999px; padding:.35rem .8rem; cursor:pointer; }
+    .theme-toggle:hover { color:#fff; border-color:#c9a830; }
+    .bar-right { display:flex; align-items:center; gap:1rem; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: var(--text); background: #fff; line-height: 1.75; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: var(--text); background: var(--bg); line-height: 1.75; }
     a { color: var(--gold); text-underline-offset: 3px; }
     a:hover { color: var(--navy); }
     a:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 3px; border-radius: 4px; }
-    .skip-link { position: absolute; left: 1rem; top: -4rem; background: var(--navy); color: #fff; padding: .6rem 1rem; border-radius: 6px; z-index: 10; }
+    .skip-link { position: absolute; left: 1rem; top: -4rem; background: var(--hdr); color: #fff; padding: .6rem 1rem; border-radius: 6px; z-index: 10; }
     .skip-link:focus { top: .75rem; }
-    header { background: var(--navy); border-bottom: 3px solid var(--gold-bright); }
+    header { background: var(--hdr); border-bottom: 3px solid var(--gold-bright); }
     .bar { max-width: 860px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: #fff; font-weight: 700; letter-spacing: .18em; }
     .brand:hover { color: #fff; }
@@ -30,7 +46,7 @@
     h1 { font-size: 2rem; color: var(--navy); letter-spacing: -0.01em; margin-bottom: .4rem; }
     .meta { color: var(--muted); font-size: .9rem; margin-bottom: 2rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
     h2 { font-size: 1.15rem; color: var(--navy); margin: 2rem 0 .6rem; padding-left: .75rem; border-left: 3px solid var(--gold-bright); }
-    p, li { color: #26354d; }
+    p, li { color: var(--body); }
     p { margin-bottom: .9rem; }
     ul { margin: 0 0 1rem 1.3rem; }
     li { margin-bottom: .35rem; }
@@ -55,7 +71,10 @@
       </svg>
       AEGIS
     </a>
-    <a class="back" href="index.html">&larr; Back to home</a>
+    <div class="bar-right">
+      <a class="back" href="index.html">&larr; Back to home</a>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Theme: System. Click to change.">Theme: System</button>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -67,7 +86,7 @@
 <h2>1. Information we collect</h2>
 <p>This website is a static information site. It has no accounts, no sign-up forms and no payment features. We collect personal data only in these ways:</p>
 <ul>
-  <li><strong>Enquiries.</strong> If you email us or message us on LinkedIn, we receive the details you choose to give us, such as your name, work email address, organisation, role and the content of your message.</li>
+  <li><strong>Enquiries.</strong> If you email us, we receive the details you choose to give us, such as your name, work email address, organisation, role and the content of your message.</li>
   <li><strong>Technical data.</strong> Our website is hosted by GitHub Pages and may be delivered through Cloudflare. These providers may process technical data such as your IP address, browser type, device information and the pages you request, as set out in their own policies. We do not run analytics, advertising or tracking tools on this site.</li>
   <li><strong>Third-party resources.</strong> The site loads its icon font from the jsDelivr content delivery network. When it does, your IP address and browser details are sent to that provider.</li>
 </ul>
@@ -95,7 +114,7 @@
 <p>You may ask us to tell you what personal data we hold about you, to correct it, or to stop using or disclosing it by withdrawing your consent. We will respond within a reasonable time, and within 30 days where the PDPA requires. Withdrawing consent may affect our ability to respond to you or provide services. To make a request, or to ask any question about this policy, contact our data protection contact at <a href="mailto:hello@aegisring.com?subject=Data%20protection">hello@aegisring.com</a>.</p>
 
 <h2>7. Links to other sites</h2>
-<p>This site links to other websites, such as LinkedIn. We are not responsible for their content or privacy practices.</p>
+<p>This site may link to other websites. We are not responsible for their content or privacy practices.</p>
 
 <h2>8. Changes to this policy</h2>
 <p>We may update this policy from time to time. The &ldquo;Last updated&rdquo; date above shows when it was last changed. Our <a href="cookies.html">Cookie Policy</a> and <a href="terms.html">Terms of Use</a> also apply to your use of this site.</p>
@@ -111,5 +130,27 @@
   </nav>
   <div>&copy; 2026 Aegis Trust Technology Pte. Ltd. &nbsp;|&nbsp; aegisring.com</div>
 </footer>
+<script>
+  (function () {
+    var key = 'aegis-theme', b = document.getElementById('theme-toggle');
+    var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+    var order = ['system', 'light', 'dark'], label = { system: 'System', light: 'Light', dark: 'Dark' };
+    var mode = 'system';
+    try { mode = localStorage.getItem(key) || 'system'; } catch (e) {}
+    if (order.indexOf(mode) < 0) mode = 'system';
+    function apply() {
+      var dark = mode === 'dark' || (mode === 'system' && mq && mq.matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      if (b) { b.textContent = 'Theme: ' + label[mode]; b.setAttribute('aria-label', 'Theme: ' + label[mode] + '. Click to change.'); }
+    }
+    apply();
+    if (b) b.addEventListener('click', function () {
+      mode = order[(order.indexOf(mode) + 1) % order.length];
+      try { localStorage.setItem(key, mode); } catch (e) {}
+      apply();
+    });
+    if (mq) { var f = function () { if (mode === 'system') apply(); }; if (mq.addEventListener) mq.addEventListener('change', f); else if (mq.addListener) mq.addListener(f); }
+  })();
+</script>
 </body>
 </html>
