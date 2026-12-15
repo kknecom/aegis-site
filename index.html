@@ -983,6 +983,33 @@
       .art-pause { display: none; }
     }
 
+    /* ── TRUST GRAPH ── */
+    :root { --tg-pass: #1a7a4f; --tg-fail: #b3261e; }
+    html[data-theme="dark"] { --tg-pass: #4cd694; --tg-fail: #ff7b72; }
+    #trust-graph .tg-intro { max-width: 720px; color: var(--muted); margin-bottom: 2rem; }
+    .tg-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; overflow-x: auto; }
+    .tg-svg { min-width: 560px; width: 100%; height: auto; display: block; }
+    .tg-node rect { fill: var(--bg); stroke: var(--border); stroke-width: 1.2; transition: stroke 0.4s; }
+    .tg-node { transition: opacity 0.4s; }
+    .tg-node.on rect { stroke: var(--accent); stroke-width: 1.8; }
+    .tg-node.pass rect { stroke: var(--tg-pass); stroke-width: 2; }
+    .tg-node.fail rect { stroke: var(--tg-fail); stroke-width: 2; }
+    .tg-t { font: 600 12.5px system-ui, sans-serif; fill: var(--text); text-anchor: middle; }
+    .tg-s { font: 11.5px ui-monospace, Menlo, Consolas, monospace; fill: var(--muted); text-anchor: middle; }
+    .tg-s.pass { fill: var(--tg-pass); font-weight: 700; }
+    .tg-s.fail { fill: var(--tg-fail); font-weight: 700; }
+    .tg-col { font: 700 10.5px system-ui, sans-serif; letter-spacing: 0.14em; fill: var(--muted); text-anchor: middle; }
+    .tg-pot { fill: none; stroke: var(--border); stroke-width: 1.2; stroke-dasharray: 3 5; }
+    .tg-link { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; }
+    .tg-stub { stroke: var(--tg-fail); stroke-width: 2.5; stroke-dasharray: 5 5; stroke-linecap: round; }
+    .tg-x { font: 700 18px system-ui, sans-serif; fill: var(--tg-fail); text-anchor: middle; }
+    .tg-caption { margin-top: 0.75rem; min-height: 3em; text-align: center; font-size: 0.95rem; color: var(--text); }
+    .tg-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+    .tg-step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.15rem; display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.9rem; color: var(--muted); }
+    .tg-step strong { color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85rem; }
+    .tg-note { margin-top: 1rem; font-size: 0.8rem; color: var(--muted); text-align: center; }
+    @media (max-width: 800px) { .tg-steps { grid-template-columns: 1fr; } }
+
     /* ── FOOTER LINKS ── */
     footer { flex-wrap: wrap; row-gap: 0.6rem; }
     .footer-links { display: flex; gap: 1.25rem; flex-wrap: wrap; justify-content: center; }
@@ -1072,7 +1099,7 @@
       <div class="hero-cta">
         <a href="#contact" class="hero-cta-item">
           <span class="hero-cta-icon"><i class="ti ti-message-circle-2" aria-hidden="true"></i></span>
-          <span class="hero-cta-label">Talk to a consultant</span>
+          <span class="hero-cta-label">Talk to our consultant</span>
           <span class="hero-cta-sub">Tell us what you need to solve</span>
         </a>
         <a href="#services" class="hero-cta-item">
@@ -1103,9 +1130,25 @@
         <line x1="240" y1="202" x2="248" y2="202" stroke="rgba(143,163,194,.45)" stroke-width="1"/><text class="al" x="254" y="206">L4 application</text>
         <line x1="240" y1="252" x2="248" y2="252" stroke="rgba(143,163,194,.45)" stroke-width="1"/><text class="al" x="254" y="256">L5 data</text>
       </svg>
-      <button type="button" class="art-pause" id="art-pause" aria-pressed="false">Pause animation</button>
     </div>
   </div>
+</section>
+
+<!-- TRUST GRAPH -->
+<section id="trust-graph" aria-labelledby="tg-title">
+  <div class="tag">How Zero Trust Works</div>
+  <h2 id="tg-title">Trust is earned on every request</h2>
+  <p class="tg-intro">Nothing is trusted because of where it sits on the network. Each identity and device is scored from live signals, and a connection is created only after every check passes.</p>
+  <div class="tg-wrap">
+    <svg id="tg-svg" class="tg-svg" viewBox="0 0 760 230" role="img" aria-label="Simple diagram: an identity and a device are scored, and a link to the application forms only when both pass the policy check."></svg>
+    <p id="tg-caption" class="tg-caption">&nbsp;</p>
+  </div>
+  <div class="tg-steps">
+    <div class="tg-step"><strong>1. Score</strong><span>Identity and device signals such as MFA, location, patch level and EDR status are scored continuously.</span></div>
+    <div class="tg-step"><strong>2. Check</strong><span>The policy engine allows a request only if every score meets the threshold. One weak signal is enough to stop it.</span></div>
+    <div class="tg-step"><strong>3. Link</strong><span>Only then is a connection to that single resource created. Access is never granted to the whole network.</span></div>
+  </div>
+  <p class="tg-note">Illustration with sample scores, not live customer data.</p>
 </section>
 
 <!-- ABOUT -->
@@ -1574,24 +1617,84 @@
   })();
 </script>
 <script>
-  // Remembers the visitor's choice to pause the hero animation (stored only on their device)
+  // Trust graph: simple illustration that loops one granted and one denied request
   (function () {
-    var hero = document.getElementById('hero'), b = document.getElementById('art-pause');
-    if (!hero || !b) return;
-    var key = 'aegis-motion-paused';
-    function set(p) {
-      hero.classList.toggle('motion-paused', p);
-      b.setAttribute('aria-pressed', p ? 'true' : 'false');
-      b.textContent = p ? 'Play animation' : 'Pause animation';
+    var svg = document.getElementById('tg-svg'), cap = document.getElementById('tg-caption');
+    if (!svg || !cap) return;
+    var NS = 'http://www.w3.org/2000/svg', TH = 70, T = 9;
+    function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
+    function clamp(v) { return Math.max(0, Math.min(1, v)); }
+    var Y = 110, H = 64, W = 130;
+    var defs = [
+      { x: 90,  t: 'Identity', c: 'user' },
+      { x: 280, t: 'Device',   c: 'device' },
+      { x: 470, t: 'Policy check', c: 'check' },
+      { x: 670, t: 'Application',  c: 'app' }
+    ];
+    // gaps between nodes (links)
+    var gaps = [];
+    for (var i = 0; i < 3; i++) {
+      var x1 = defs[i].x + W / 2, x2 = defs[i + 1].x - W / 2;
+      el('line', { 'class': 'tg-pot', x1: x1, y1: Y, x2: x2, y2: Y });
+      gaps.push(el('line', { 'class': 'tg-link', x1: x1, y1: Y, x2: x2, y2: Y, pathLength: 1 }));
     }
-    var saved = false;
-    try { saved = localStorage.getItem(key) === '1'; } catch (e) {}
-    set(saved);
-    b.addEventListener('click', function () {
-      var p = !hero.classList.contains('motion-paused');
-      set(p);
-      try { localStorage.setItem(key, p ? '1' : '0'); } catch (e) {}
+    var stub = el('line', { 'class': 'tg-stub', x1: 0, y1: Y, x2: 0, y2: Y });
+    var xmark = el('text', { 'class': 'tg-x', y: Y + 6 }); xmark.textContent = '\u2715';
+    var nodes = defs.map(function (d) {
+      var g = el('g', { 'class': 'tg-node' });
+      el('rect', { x: d.x - W / 2, y: Y - H / 2, width: W, height: H, rx: 10 }, g);
+      el('text', { 'class': 'tg-t', x: d.x, y: Y - 6 }, g).textContent = d.t;
+      var s = el('text', { 'class': 'tg-s', x: d.x, y: Y + 16 }, g);
+      return { g: g, s: s, x: d.x };
     });
+
+    var S = [
+      { is: 94, ds: 91, ok: true,  msg: 'Identity and device both pass. The link to the application forms.' },
+      { is: 78, ds: 34, ok: false, msg: 'The device fails its health check. No link is created.' }
+    ];
+    var last = {};
+    function txt(e, v, k) { if (last[k] !== v) { e.textContent = v; last[k] = v; } }
+    function cls(e, v, k) { if (last[k] !== v) { e.setAttribute('class', v); last[k] = v; } }
+
+    function render(sc, t) {
+      var p1 = clamp((t - 0.8) / 1.2), p2 = clamp((t - 2.4) / 1.2);
+      var iOK = sc.is >= TH, dOK = sc.ds >= TH, decided = t >= 4.4;
+      var fade = t > T - 0.8 ? clamp((T - t) / 0.8) : 1;
+      var st = ['', '', '', ''];
+      if (p1 >= 1) st[0] = iOK ? ' pass' : ' fail';
+      if (p2 >= 1) st[1] = dOK ? ' pass' : ' fail';
+      if (t > 3.6 && !decided) st[2] = ' on';
+      if (decided) { st[2] = sc.ok ? ' pass' : ' fail'; if (sc.ok) st[3] = ' pass'; }
+      nodes.forEach(function (n, k) { cls(n.g, 'tg-node' + st[k], 'n' + k); });
+      txt(nodes[0].s, t > 0.8 ? 'score ' + Math.round(sc.is * p1) : 'score \u2014', 's0');
+      txt(nodes[1].s, t > 2.4 ? 'score ' + Math.round(sc.ds * p2) : 'score \u2014', 's1');
+      txt(nodes[2].s, !decided ? (t > 3.6 ? 'checking\u2026' : 'needs ' + TH + '+') : (sc.ok ? 'passed' : 'failed'), 's2');
+      txt(nodes[3].s, decided ? (sc.ok ? 'access granted' : 'access denied') : 'protected', 's3');
+      gaps.forEach(function (g, k) {
+        var p = sc.ok && decided ? clamp((t - 4.4 - k * 0.6) / 0.7) : 0;
+        g.style.strokeDashoffset = 1 - p; g.style.opacity = p > 0 ? fade : 0;
+      });
+      var show = decided && !sc.ok;
+      var x1 = defs[1].x + W / 2, x2 = defs[2].x - W / 2, q = clamp((t - 4.4) / 0.6) * 0.55;
+      stub.setAttribute('x1', x1); stub.setAttribute('x2', x1 + (x2 - x1) * q);
+      xmark.setAttribute('x', x1 + (x2 - x1) * q + 12);
+      stub.style.opacity = show ? fade : 0; xmark.style.opacity = show && t > 5 ? fade : 0;
+      var m = t < 0.8 ? 'A request arrives for the application.' : t < 2.4 ? 'Scoring the identity from live signals.' : t < 4.4 ? 'Scoring the device from live signals.' : sc.msg;
+      txt(cap, m, 'cap');
+    }
+
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { render(S[0], 7); return; }
+    var cur = 0, t = 0, prev = null, visible = true;
+    function frame(ts) {
+      if (prev !== null && visible) t += Math.min((ts - prev) / 1000, 0.1);
+      prev = ts;
+      if (t >= T) { t = 0; cur = (cur + 1) % S.length; }
+      if (visible) render(S[cur], t);
+      requestAnimationFrame(frame);
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(svg);
+    requestAnimationFrame(frame);
   })();
 </script>
 
